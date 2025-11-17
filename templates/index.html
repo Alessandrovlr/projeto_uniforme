@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Detecção de Uniformes</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<h1>Sistema de Detecção de Uniformes</h1>
+
+<div class="container">
+
+
+    <div class="box">
+        <h2>Vídeo ao vivo</h2>
+        <img src="/video_feed" width="640">
+    </div>
+
+    <div class="box">
+        <h2>Dados em tempo real</h2>
+
+        <p><strong>Com uniforme:</strong> <span id="com_uniforme">0</span></p>
+        <p><strong>Sem uniforme:</strong> <span id="sem_uniforme">0</span></p>
+
+        <p><strong>Status do Alerta:</strong>
+            <span id="alerta" style="color:red; font-weight:bold;">Desativado</span>
+        </p>
+    </div>
+
+</div>
+
+<script>
+setInterval(() => {
+    fetch('/dados')
+        .then(r => r.json())
+        .then(d => {
+            document.getElementById('com_uniforme').innerText = d.com_uniforme;
+            document.getElementById('sem_uniforme').innerText = d.sem_uniforme;
+
+            if (d.alerta === 1) {
+                document.getElementById('alerta').innerText = "ATIVADO";
+                document.getElementById('alerta').style.color = "red";
+            } else {
+                document.getElementById('alerta').innerText = "Desativado";
+                document.getElementById('alerta').style.color = "green";
+            }
+        });
+}, 1000);
+</script>
+
+</body>
+</html>
